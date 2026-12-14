@@ -5,7 +5,7 @@
  */
 
 /** The interface languages, in the order the setting lists them. */
-export const LANGUAGES = ["en", "zh-CN", "zh-TW", "es", "hi", "ar", "fr", "pt-BR", "ru", "ja", "de", "it", "uk"] as const;
+export const LANGUAGES = ["en", "zh-CN", "zh-TW", "es", "hi", "ar", "fa", "fr", "pt-BR", "ru", "ja", "de", "it", "uk"] as const;
 export type Language = (typeof LANGUAGES)[number];
 export type LanguageSetting = "system" | Language;
 export type Dict = Record<string, string>;
@@ -18,6 +18,7 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
   es: "Español",
   hi: "हिन्दी",
   ar: "العربية",
+  fa: "فارسی",
   fr: "Français",
   "pt-BR": "Português (Brasil)",
   ru: "Русский",
@@ -35,6 +36,7 @@ const LOCALES: Record<Language, string> = {
   es: "es-ES",
   hi: "hi-IN",
   ar: "ar",
+  fa: "fa-IR",
   fr: "fr-FR",
   "pt-BR": "pt-BR",
   ru: "ru-RU",
@@ -72,7 +74,7 @@ export function resolveLanguage(setting: unknown, systemTag: string | undefined)
 /** The Intl locale: the system's own when it is the same language (es-MX keeps Mexican formats), otherwise the language's default. Arabic keeps Latin digits, like the numbers t() and the clock write. */
 export function localeFor(lang: Language, systemTag: string | undefined): string {
   const tag = systemTag && languageOf(systemTag) === lang ? systemTag : LOCALES[lang];
-  return lang === "ar" ? new Intl.Locale(tag, { numberingSystem: "latn" }).toString() : tag;
+  return lang === "ar" || lang === "fa" ? new Intl.Locale(tag, { numberingSystem: "latn" }).toString() : tag;
 }
 
 /** One entry: the language's text, else the fallback's (English), else the German id. Empty entries count as missing. */

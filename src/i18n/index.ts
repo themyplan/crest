@@ -75,7 +75,7 @@ export async function applyLanguage(setting: LanguageSetting): Promise<void> {
   dict = loaded;
   fallback = next === "en" || next === "de" ? null : en;
   document.documentElement.lang = next;
-  document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+  document.documentElement.dir = next === "ar" || next === "fa" ? "rtl" : "ltr";
   language.set(next);
 }
 
