@@ -68,8 +68,8 @@ test("every built-in theme passes the readability rules as written", () => {
   );
 });
 
-test("built-in themes keep the closed notch black", () => {
-  for (const t of BUILT_IN_THEMES) assert.equal(resolveTheme(t).vars["--notch-closed"], "#000000", t.id);
+test("built-in themes keep the closed notch dark gray (fork: visible on black wallpaper)", () => {
+  for (const t of BUILT_IN_THEMES) assert.equal(resolveTheme(t).vars["--notch-closed"], "#2a2a30", t.id);
   assert.equal(resolveTheme({ ...light, id: "x", closedNotch: "background" }).vars["--notch-closed"], "#fafafc");
 });
 

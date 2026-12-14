@@ -132,7 +132,7 @@ test("Material: Dark's and Light's seeds give the design's colours, so a change 
     ["--color-caution", "#e9c400", "#705d00"],
     ["--color-green", "#30e19b", "#006c47"],
     ["--color-black", "#000000", "#ffffff"],
-    ["--notch-closed", "#000000", "#000000"],
+    ["--notch-closed", "#2a2a30", "#2a2a30"],
     ["--color-primary", "#aac7ff", "#415e91"],
     ["--color-on-primary", "#09305f", "#ffffff"],
     ["--color-secondary-container", "#3e4759", "#dae2f9"],

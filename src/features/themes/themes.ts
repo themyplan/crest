@@ -381,7 +381,7 @@ export function resolveTheme(file: ThemeFile, override: { yellow?: string } = {}
     "--color-on-secondary-container": formatColor(colors.foreground),
     "--color-tertiary": formatColor(colors.foreground),
     "--theme-accent": formatColor(colors.accent),
-    "--notch-closed": closedNotch ? formatColor(bg) : "#000000",
+    "--notch-closed": closedNotch ? formatColor(bg) : "#2a2a30",
     "--glass-tint": formatColor(veil),
     "--glass-tint-edge": edge,
     "--glass-tint-clear": formatColor(withAlpha(bg, clearest)),
